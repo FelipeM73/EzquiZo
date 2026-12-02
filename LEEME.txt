@@ -1,0 +1,29 @@
+EzquiZo - Demo v0.1.0 (Windows 64 bits)
+FPS de horror roguelike basado en la mitologia chilena.
+
+COMO JUGAR
+1. Descomprime TODA la carpeta (no lo ejecutes desde dentro del .zip).
+2. Doble click en EzquiZo.exe
+3. Si Windows dice que falta Visual C++: instala Engine\Extras\Redist\en-us\vc_redist.x64.exe
+4. Si Windows SmartScreen avisa ("Windows protegio su PC"): Mas informacion -> Ejecutar de todas formas
+   (pasa con cualquier juego indie sin firma digital).
+
+Requisitos: Windows 10/11 64 bits, GPU con DirectX 12 (o 11).
+
+CONTROLES
+Moverse / mirar ............. WASD / mouse
+Disparar / katana ........... Click izquierdo
+Parry con katana ............ Click derecho (bloquea golpes, devuelve proyectiles)
+Revolver veloz (mejora) ..... Click derecho con el revolver
+Recargar .................... R
+Armas ....................... 1 katana, 2 revolver, 3 escopeta, 4 carabina, 5 Gatling, rueda del mouse
+Saltar (doble con mejora) ... Espacio
+Correr / agacharse .......... Shift / Ctrl (C alterna)
+Interactuar ................. E
+Mejoras ..................... 1/2/3 elegir, R cambiar, Shift+1/2/3 descartar
+Pausa ....................... Esc o P
+
+SOBRECARGA: si tu cordura llega al maximo, la oleada no termina y aparece una horda
+infinita que sube de nivel. La unica salida es bajar la cordura a 0. Tu tiempo queda en el RANKING.
+
+Codigo fuente: https://github.com/FelipeM73/EzquiZo
