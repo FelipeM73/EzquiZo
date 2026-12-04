@@ -507,6 +507,37 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; }
     }
+      .hero {
+      min-height: 0;
+      display: flex;
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .hero-art {
+      position: relative;
+      inset: auto;
+      order: -1;
+      display: block;
+      width: 100%;
+      height: min(56.25vw, 760px);
+      min-height: 0;
+      max-height: none;
+      margin: 0;
+      object-fit: cover;
+      object-position: center top;
+      image-rendering: auto;
+      filter: none;
+      opacity: 1;
+    }
+
+    .hero-content { padding-block: 48px 72px; }
+    .hero-note { display: none; }
+
+    @media (max-width: 760px) {
+      .hero-art { height: 56.25vw; }
+      .hero-content { padding-block: 40px 56px; }
+    }
   </style>
 </head>
 <body>
