@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100e0d">
+  <meta name="description" content="EzquiZo: un roguelike FPS de terror inspirado en la mitología chilena. Un videojuego independiente de CoRp Software, Chile.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="EzquiZo — CoRp Software">
+  <meta property="og:description" content="Sobrevive a las leyendas de Chile en este roguelike FPS de terror. Descarga la demo para Windows.">
+  <title>EzquiZo — CoRp Software</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #100e0d;
+      --panel: #191513;
+      --panel-light: #211b18;
+      --paper: #f2e9db;
+      --muted: #b6a99a;
+      --red: #d34b35;
+      --red-bright: #f06a4b;
+      --gold: #d4ae75;
+      --line: rgba(242, 233, 219, .14);
+      --max-width: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 75% 5%, rgba(119, 36, 27, .2), transparent 34rem),
+        var(--ink);
+      color: var(--paper);
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.65;
+    }
+
+    a { color: inherit; }
+
+    a:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    .wrap {
+      width: min(var(--max-width), calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: .73rem;
+      font-weight: 800;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .site-header {
+      position: relative;
+      z-index: 1;
+      border-bottom: 1px solid var(--line);
+      background: rgba(16, 14, 13, .86);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid var(--red);
+      color: var(--red-bright);
+      font-weight: 900;
+      letter-spacing: -.08em;
+      transform: rotate(-5deg);
+    }
+
+    .brand-name {
+      display: block;
+      font-size: .98rem;
+      font-weight: 900;
+      letter-spacing: .1em;
+      line-height: 1.15;
+    }
+
+    .brand-caption {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: .62rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(16px, 3vw, 34px);
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .nav-links a:hover { color: var(--paper); }
+    .nav-links .nav-contact { color: var(--red-bright); }
+
+    .hero {
+      position: relative;
+      min-height: 650px;
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(90deg, rgba(16, 14, 13, .98) 0%, rgba(16, 14, 13, .85) 47%, rgba(16, 14, 13, .2) 100%),
+        radial-gradient(ellipse at 77% 55%, rgba(176, 44, 29, .45), transparent 37%),
+        repeating-linear-gradient(0deg, transparent 0 3px, rgba(0, 0, 0, .1) 4px);
+    }
+
+    .hero::after {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(transparent 95%, rgba(255,255,255,.025) 100%);
+      background-size: 100% 5px;
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 670px;
+      padding-block: 90px;
+    }
+
+    .hero h1 {
+      margin: 10px 0 0;
+      font-size: clamp(4.4rem, 12vw, 9.5rem);
+      font-weight: 950;
+      letter-spacing: -.09em;
+      line-height: .85;
+      text-shadow: 5px 5px 0 rgba(150, 43, 30, .32);
+    }
+
+    .hero h1 span { color: var(--red-bright); }
+
+    .hero-subtitle {
+      max-width: 580px;
+      margin: 28px 0 0;
+      color: #e0d5c7;
+      font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+    }
+
+    .hero-subtitle strong { color: var(--paper); }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 11px 18px;
+      border: 1px solid var(--line);
+      background: var(--panel-light);
+      color: var(--paper);
+      font-size: .84rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+
+    .button:hover { transform: translateY(-2px); border-color: var(--gold); }
+
+    .button-primary {
+      border-color: var(--red);
+      background: var(--red);
+      color: white;
+    }
+
+    .button-primary:hover { border-color: var(--red-bright); background: var(--red-bright); }
+
+    .hero-art {
+      position: absolute;
+      right: max(4%, calc((100vw - var(--max-width)) / 2));
+      bottom: 1%;
+      width: min(41vw, 470px);
+      min-width: 260px;
+      max-height: 88%;
+      object-fit: contain;
+      object-position: bottom;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 20px 55px rgba(197, 50, 33, .3));
+      opacity: .9;
+    }
+
+    .hero-note {
+      position: absolute;
+      right: 12%;
+      bottom: 16%;
+      z-index: 1;
+      color: rgba(242, 233, 219, .62);
+      font-size: .7rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--line);
+      background: #141110;
+    }
+
+    .fact {
+      padding: 24px 18px;
+      text-align: center;
+    }
+
+    .fact + .fact { border-left: 1px solid var(--line); }
+
+    .fact strong {
+      display: block;
+      color: var(--gold);
+      font-size: .8rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .fact span { color: var(--muted); font-size: .82rem; }
+
+    section { scroll-margin-top: 28px; }
+
+    .section { padding-block: 100px; }
+
+    .section-heading {
+      max-width: 700px;
+      margin-bottom: 42px;
+    }
+
+    .section-heading h2 {
+      margin: 8px 0 12px;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      letter-spacing: -.055em;
+      line-height: 1.06;
+    }
+
+    .section-heading p { max-width: 630px; margin: 0; color: var(--muted); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: start;
+      gap: 70px;
+    }
+
+    .about-copy p { margin: 0 0 18px; color: var(--muted); }
+    .about-copy strong { color: var(--paper); }
+
+    .quote-card {
+      position: relative;
+      padding: 34px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(211, 75, 53, .13), transparent 62%),
+        var(--panel);
+    }
+
+    .quote-card::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--red);
+      content: "";
+    }
+
+    .quote-card h3 { margin: 0 0 12px; font-size: 1.1rem; }
+    .quote-card p { margin: 0; color: var(--muted); }
+
+    .gameplay {
+      background: #141110;
+      border-block: 1px solid var(--line);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .feature-card {
+      min-height: 225px;
+      padding: 27px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .feature-number {
+      color: var(--red-bright);
+      font-size: .75rem;
+      font-weight: 900;
+      letter-spacing: .14em;
+    }
+
+    .feature-card h3 { margin: 28px 0 8px; font-size: 1.1rem; }
+    .feature-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+
+    .gallery {
+      background: #141110;
+      border-block: 1px solid var(--line);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .gallery-card {
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .gallery-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      transition: transform .35s ease;
+    }
+
+    .gallery-card:hover img { transform: scale(1.035); }
+
+    .gallery-card figcaption {
+      padding: 14px 16px;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .gallery-card figcaption strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--paper);
+      font-size: .9rem;
+    }
+
+    .bestiary-layout {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 64px;
+    }
+
+    .bestiary-intro p { color: var(--muted); }
+
+    .creature-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0 28px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .creature-list li {
+      padding: 17px 0;
+      border-bottom: 1px solid var(--line);
+      font-weight: 750;
+    }
+
+    .creature-list span {
+      display: block;
+      color: var(--muted);
+      font-size: .77rem;
+      font-weight: 400;
+    }
+
+    .cta-band {
+      position: relative;
+      overflow: hidden;
+      padding: 58px;
+      border: 1px solid rgba(211, 75, 53, .45);
+      background:
+        radial-gradient(ellipse at 100% 50%, rgba(211, 75, 53, .24), transparent 44%),
+        var(--panel);
+    }
+
+    .cta-band h2 {
+      max-width: 680px;
+      margin: 8px 0 12px;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      letter-spacing: -.05em;
+      line-height: 1.1;
+    }
+
+    .cta-band p { max-width: 620px; color: var(--muted); }
+    .cta-band .hero-actions { margin-top: 22px; }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 30px;
+    }
+
+    .social-link {
+      display: flex;
+      min-height: 62px;
+      flex-direction: column;
+      justify-content: center;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      font-weight: 800;
+      text-decoration: none;
+      transition: border-color .2s ease, background .2s ease;
+    }
+
+    a.social-link:hover { border-color: var(--gold); background: var(--panel-light); }
+
+    .social-link small { color: var(--muted); font-size: .7rem; font-weight: 400; }
+    .social-link.is-pending { color: #c5b9ab; opacity: .72; }
+
+    .contact-section { padding-top: 74px; }
+
+    .site-footer {
+      padding-block: 25px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-content p { margin: 0; }
+    .footer-content a { color: var(--paper); text-decoration: none; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 32px, var(--max-width)); }
+
+      .nav {
+        min-height: 68px;
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+        padding-block: 13px;
+      }
+
+      .nav-links { width: 100%; justify-content: space-between; gap: 10px; font-size: .72rem; }
+
+      .hero { min-height: 650px; align-items: start; }
+      .hero-content { padding-top: 72px; }
+      .hero-art { right: 3%; bottom: -1%; width: 58vw; min-width: 220px; opacity: .48; }
+      .hero-note { right: 5%; bottom: 20%; }
+      .facts { grid-template-columns: repeat(2, 1fr); }
+      .fact:nth-child(3) { border-left: 0; }
+      .fact:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .section { padding-block: 72px; }
+      .about-grid, .bestiary-layout { grid-template-columns: 1fr; gap: 32px; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .feature-card { min-height: 0; }
+      .feature-card h3 { margin-top: 18px; }
+      .cta-band { padding: 30px 24px; }
+      .social-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-content { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#inicio" aria-label="CoRp Software, inicio">
+        <span class="brand-mark" aria-hidden="true">CR</span>
+        <span>
+          <span class="brand-name">CoRp Software</span>
+          <span class="brand-caption">Chile · Software y videojuegos</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#juego">El juego</a>
+        <a href="#combate">Experiencia</a>
+        <a href="#galeria">Imágenes</a>
+        <a href="#mitologia">Mitología</a>
+        <a class="nav-contact" href="#contacto">Contacto ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="wrap">
+        <div class="hero-content">
+          <span class="eyebrow">Un videojuego independiente de Chile</span>
+          <h1>Ezqui<span>Zo</span></h1>
+          <p class="hero-subtitle">
+            Las leyendas de Chile despiertan. Entra al <strong>Lago Rojo</strong>,
+            enfrenta lo que acecha en la oscuridad y sobrevive una oleada más.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#juego">Descubre el juego <span aria-hidden="true">↓</span></a>
+            <a class="button" href="https://github.com/FelipeM73/EzquiZo/releases/latest" target="_blank" rel="noopener noreferrer">Descargar demo <span aria-hidden="true">↗</span></a>
+            <a class="button" href="mailto:felipemendez73@outlook.com?subject=EzquiZo%20-%20Contacto">Contactar al equipo <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+      <img class="hero-art" src="img/bestiario.png" alt="Criaturas del bestiario de EzquiZo">
+      <span class="hero-note" aria-hidden="true">No mires hacia el lago</span>
+    </section>
+
+    <div class="facts" aria-label="Datos del videojuego">
+      <div class="fact"><strong>Género</strong><span>Roguelike · FPS · Terror</span></div>
+      <div class="fact"><strong>Ambientación</strong><span>Mitología chilena</span></div>
+      <div class="fact"><strong>Desarrollo</strong><span>Unreal Engine 5.7</span></div>
+      <div class="fact"><strong>Estudio</strong><span>CoRp Software · Chile</span></div>
+    </div>
+
+    <section class="section" id="juego">
+      <div class="wrap about-grid">
+        <div class="section-heading">
+          <span class="eyebrow">El juego</span>
+          <h2>Una pesadilla nacida de nuestras leyendas.</h2>
+        </div>
+        <div class="about-copy">
+          <p><strong>EzquiZo</strong> es un roguelike de acción en primera persona que combina combate frenético, supervivencia y horror folclórico. Cada partida te enfrenta a oleadas de criaturas inspiradas en la mitología chilota y mapuche.</p>
+          <p>Explora el inquietante <strong>Lago Rojo</strong>, una reinterpretación sobrenatural de la Laguna Roja de Camarones, en la Región de Arica y Parinacota. Busca recursos, fortalece tu arsenal y administra tu cordura: la oscuridad también pelea.</p>
+          <div class="quote-card">
+            <h3>Sobrevive a la noche. Resiste la locura.</h3>
+            <p>Sube de nivel, elige mejoras y encuentra zonas seguras. Si tu cordura colapsa, una horda interminable puede convertir cada segundo en una lucha por escapar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gameplay" id="combate">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">Una partida nunca es igual</span>
+          <h2>Enfréntate a lo imposible.</h2>
+          <p>Combina armas, mejoras y estrategia para soportar oleadas cada vez más peligrosas.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-number">01 / COMBATE</span>
+            <h3>Arsenal de supervivencia</h3>
+            <p>Usa katana, revólver, escopeta, carabina, Gatling y el Purificador. Cada arma tiene su propio ritmo y función.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number">02 / PROGRESIÓN</span>
+            <h3>Construye tu partida</h3>
+            <p>Elige mejoras al subir de nivel, consigue pesos, vuelve a tirar opciones y adapta tu estrategia a cada oleada.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number">03 / CORDURA</span>
+            <h3>La oscuridad te acecha</h3>
+            <p>Busca la luz y enciende fogatas. Si la cordura llega al límite, prepárate para una sobrecarga y una horda sin fin.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number">04 / JEFES</span>
+            <h3>Las leyendas no se rinden</h3>
+            <p>Sobrevive a encuentros con jefes, ataques por fases y enemigos que vuelven a aparecer en versiones más pequeñas.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number">05 / EXPLORACIÓN</span>
+            <h3>El Lago Rojo</h3>
+            <p>Recorre un paisaje nocturno de salares, rocas volcánicas, aguas rojas y niebla. Acercarte al lago tiene un precio.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number">06 / COLECCIÓN</span>
+            <h3>Descubre el bestiario</h3>
+            <p>Conoce las criaturas, revela sus historias y desbloquea colgantes para personalizar tu arsenal.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery" id="galeria">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">Dentro de EzquiZo</span>
+          <h2>Imágenes del juego.</h2>
+          <p>Un vistazo a las criaturas, las armas y los detalles que puedes desbloquear durante tus partidas.</p>
+        </div>
+        <div class="gallery-grid">
+          <figure class="gallery-card">
+            <img src="img/bestiario.png" alt="Bestiario ilustrado con criaturas de la mitología chilena" loading="lazy">
+            <figcaption><strong>El bestiario</strong>Conoce a las criaturas que acechan en la oscuridad.</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="img/armas.png" alt="Armas de EzquiZo con sus colgantes desbloqueables" loading="lazy">
+            <figcaption><strong>Arsenal</strong>Armas y colgantes que puedes llevar a la batalla.</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="img/colgantes.png" alt="Colección de colgantes de criaturas de EzquiZo" loading="lazy">
+            <figcaption><strong>Colgantes</strong>Revela las láminas del bestiario y consigue sus trofeos.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="mitologia">
+      <div class="wrap bestiary-layout">
+        <div class="bestiary-intro">
+          <span class="eyebrow">Bestiario</span>
+          <h2>Viejas historias. Nuevas pesadillas.</h2>
+          <p>El folclore del sur y norte de Chile inspira a los enemigos, sus habilidades y los encuentros del juego.</p>
+        </div>
+        <ul class="creature-list">
+          <li>Imbunche<span>Guardián de la Cueva de Quicaví</span></li>
+          <li>Trauco<span>Rápido, impredecible y peligroso de mirar</span></li>
+          <li>Camahueto<span>Una embestida brutal desde la oscuridad</span></li>
+          <li>Pincoya<span>Su canto y sus aguas heladas atraen al mar</span></li>
+          <li>Fiura<span>Acecha casi invisible cuando cae la noche</span></li>
+          <li>Basilisco<span>Veneno y una mirada que no da tregua</span></li>
+          <li>Rey Tué-Tué<span>Un jefe alado que anuncia la muerte</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section gameplay" id="contacto">
+      <div class="wrap">
+        <div class="cta-band">
+          <span class="eyebrow">CoRp Software · Chile</span>
+          <h2>Creando software y videojuegos con identidad propia.</h2>
+          <p>¿Quieres conversar sobre EzquiZo, colaborar o conocer nuestros proyectos? Escríbenos y hablemos.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="mailto:felipemendez73@outlook.com?subject=CoRp%20Software%20-%20Contacto">felipemendez73@outlook.com <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <div class="social-grid" aria-label="Enlaces y plataformas">
+          <span class="social-link is-pending" aria-disabled="true">Discord<small>En preparación</small></span>
+          <span class="social-link is-pending" aria-disabled="true">WhatsApp<small>En preparación</small></span>
+          <a class="social-link" href="https://www.youtube.com/results?search_query=EzquiZo+CoRp+Software" target="_blank" rel="noopener noreferrer">YouTube<small>Buscar EzquiZo</small></a>
+          <a class="social-link" href="https://store.steampowered.com/search/?term=EzquiZo" target="_blank" rel="noopener noreferrer">Steam<small>Buscar EzquiZo</small></a>
+          <a class="social-link" href="https://store.epicgames.com/es-ES/browse?q=EzquiZo" target="_blank" rel="noopener noreferrer">Epic Games<small>Buscar EzquiZo</small></a>
+        </div>
+        <p style="margin: 14px 0 0; color: var(--muted); font-size: .78rem;">Los enlaces oficiales de Discord y WhatsApp se podrán agregar cuando estén disponibles.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-content">
+      <p>© CoRp Software · Chile. Todos los derechos reservados.</p>
+      <p><a href="#inicio">EzquiZo</a> · Demo disponible para Windows</p>
+    </div>
+  </footer>
+</body>
+</html>
