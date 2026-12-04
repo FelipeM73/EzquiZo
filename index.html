@@ -723,6 +723,41 @@
       .update-header { align-items: flex-start; flex-direction: column; gap: 8px; }
       .update-grid { grid-template-columns: 1fr; gap: 20px; }
     }
+      .roadmap {
+      background: radial-gradient(ellipse at 85% 0%, rgba(119, 36, 27, .14), transparent 34rem), var(--ink);
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .roadmap-card {
+      padding: 26px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .roadmap-number {
+      color: var(--red-bright);
+      font-size: .7rem;
+      font-weight: 900;
+      letter-spacing: .14em;
+    }
+
+    .roadmap-card h3 { margin: 12px 0 8px; font-size: 1.08rem; }
+    .roadmap-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+
+    @media (max-width: 980px) {
+      .roadmap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 760px) {
+      .nav-links { width: 100%; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: .64rem; }
+      .roadmap-grid { grid-template-columns: 1fr; }
+      .roadmap-card { padding: 22px; }
+    }
   </style>
 </head>
 <body>
@@ -740,6 +775,7 @@
         <a href="#combate">Experiencia</a>
         <a href="#galeria">Imágenes</a>
         <a href="#actualizaciones">Parches</a>
+        <a href="#proximamente">Futuro</a>
         <a href="#mitologia">Mitología</a>
         <a class="nav-contact" href="#contacto">Contacto ↗</a>
       </nav>
@@ -924,7 +960,7 @@
                   <li><strong>Dinero / Peso:</strong> Se reubicó el indicador y ahora muestra la moneda giratoria chilena.</li>
                   <li><strong>Eliminaciones:</strong> Ahora se representan con un ícono acompañado del contador animado.</li>
                   <li><strong>Nivel:</strong> Se reubicó en pantalla y se añadió una animación al subir de nivel.</li>
-                  <li><strong>Limpieza de HUD y menú de stats:</strong> Se retiraron los atributos fijos de la pantalla principal; ahora puedes consultar las estadísticas del personaje y sus mejoras presionando la tecla K.</li>
+                  <li><strong>Limpieza del HUD y menú de estadísticas:</strong> Se retiraron los atributos fijos de la pantalla principal; ahora puedes consultar las estadísticas del personaje y sus mejoras presionando la tecla K.</li>
                 </ul>
               </div>
               <div class="update-group">
@@ -935,6 +971,58 @@
                 </ul>
               </div>
             </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section roadmap" id="proximamente">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">En desarrollo</span>
+          <h2>Próximamente en EzquiZo.</h2>
+          <p>Ideas y sistemas que estamos preparando. Su alcance puede cambiar a medida que avancemos en el desarrollo y las pruebas.</p>
+        </div>
+        <div class="roadmap-grid">
+          <article class="roadmap-card">
+            <span class="roadmap-number">01 / SUPERVIVENCIA</span>
+            <h3>Curación y cordura</h3>
+            <p>Estamos diseñando formas de recuperar vida y restaurar la cordura al instante. Evaluaremos si se gestionarán desde el inventario (tecla Tab) o mediante una mecánica diferente.</p>
+          </article>
+          <article class="roadmap-card">
+            <span class="roadmap-number">02 / ATRIBUTOS</span>
+            <h3>Más de 30 atributos por descubrir</h3>
+            <p>Hay más de 30 atributos adicionales en preparación. Mantendremos sus nombres en secreto para sorprender a los jugadores y abrir nuevas estrategias y estilos de juego.</p>
+          </article>
+          <article class="roadmap-card">
+            <span class="roadmap-number">03 / INTERFAZ</span>
+            <h3>Arsenal y logros</h3>
+            <p>Planeamos renovar las interfaces del Arsenal y de los logros para que consultar el equipo y los avances sea más claro.</p>
+          </article>
+          <article class="roadmap-card">
+            <span class="roadmap-number">04 / ARMAMENTO</span>
+            <h3>Nuevas armas y tótems</h3>
+            <p>Preparamos un sistema de armas con nuevas opciones desbloqueables al alcanzar ciertas oleadas. Desde el Arsenal podrás elegir el tótem que acompañará a cada arma.</p>
+          </article>
+          <article class="roadmap-card">
+            <span class="roadmap-number">05 / REFUGIO</span>
+            <h3>Fogatas mejorables y en 3D</h3>
+            <p>Queremos permitir que el jugador amplíe el radio de las fogatas usando dinero del juego y crear modelos 3D para ellas.</p>
+          </article>
+          <article class="roadmap-card">
+            <span class="roadmap-number">06 / COOPERACIÓN</span>
+            <h3>Clases pensadas para el equipo</h3>
+            <p>La primera clase se basará en la katana. Cada clase tendrá un arma principal; probaremos distintas combinaciones para que las armas y clases tengan buena sinergia en el multijugador.</p>
+          </article>
+          <article class="roadmap-card">
+            <span class="roadmap-number">07 / ENEMIGOS</span>
+            <h3>Enemigos alfa y nuevo botín</h3>
+            <p>Estamos preparando enemigos alfa con botín nuevo. Estos recursos podrán usarse en el menú para comprar objetos y desbloquear otras clases.</p>
+          </article>
+          <article class="roadmap-card">
+            <span class="roadmap-number">08 / PROGRESIÓN</span>
+            <h3>Habilidades entre partidas</h3>
+            <p>Planeamos que el personaje pueda subir de nivel fuera de las partidas y desbloquear habilidades que ayuden a comenzar nuevas runs con más posibilidades de sobrevivir.</p>
           </article>
         </div>
       </div>
