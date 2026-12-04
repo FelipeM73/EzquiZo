@@ -592,6 +592,80 @@
       .hero-art { object-position: center center; }
       .hero-content { padding-block: 64px 72px; }
     }
+      .gallery-image-button {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      background: transparent;
+      cursor: zoom-in;
+    }
+
+    .gallery-image-button:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: -3px;
+    }
+
+    .gallery-image-button img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      transition: transform .35s ease;
+    }
+
+    .gallery-image-button:hover img,
+    .gallery-image-button:focus-visible img { transform: scale(1.035); }
+
+    .image-viewer {
+      width: min(96vw, 1280px);
+      max-width: min(96vw, 1280px);
+      max-height: 94vh;
+      padding: 48px 20px 20px;
+      border: 1px solid var(--line);
+      background: rgba(16, 14, 13, .98);
+      color: var(--paper);
+    }
+
+    .image-viewer::backdrop { background: rgba(0, 0, 0, .88); }
+
+    .image-viewer img {
+      display: block;
+      max-width: 100%;
+      max-height: 80vh;
+      width: auto;
+      height: auto;
+      margin-inline: auto;
+      object-fit: contain;
+    }
+
+    .image-viewer-close {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border: 1px solid var(--line);
+      background: var(--panel-light);
+      color: var(--paper);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .image-viewer-caption {
+      margin: 12px 48px 0 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    @media (max-width: 760px) {
+      .image-viewer { padding: 48px 12px 14px; }
+      .image-viewer img { max-height: 78vh; }
+    }
   </style>
 </head>
 <body>
@@ -706,24 +780,30 @@
         <div class="section-heading">
           <span class="eyebrow">Dentro de EzquiZo</span>
           <h2>Imágenes del juego.</h2>
-          <p>Un vistazo a las criaturas, las armas y los detalles que puedes desbloquear durante tus partidas.</p>
+          <p>Un vistazo a las criaturas, las armas y los detalles que puedes desbloquear durante tus partidas. Haz clic en una imagen para verla completa.</p>
         </div>
         <div class="gallery-grid">
           <figure class="gallery-card">
-            <img src="img/bestiario.png" alt="Bestiario ilustrado con criaturas de la mitología chilena" loading="lazy">
+            <button class="gallery-image-button" type="button" aria-label="Ver imagen completa: El bestiario"><img src="img/bestiario.png" alt="Bestiario ilustrado con criaturas de la mitología chilena" loading="lazy"></button>
             <figcaption><strong>El bestiario</strong>Conoce a las criaturas que acechan en la oscuridad.</figcaption>
           </figure>
           <figure class="gallery-card">
-            <img src="img/armas.png" alt="Armas de EzquiZo con sus colgantes desbloqueables" loading="lazy">
+            <button class="gallery-image-button" type="button" aria-label="Ver imagen completa: Arsenal"><img src="img/armas.png" alt="Armas de EzquiZo con sus colgantes desbloqueables" loading="lazy"></button>
             <figcaption><strong>Arsenal</strong>Armas y colgantes que puedes llevar a la batalla.</figcaption>
           </figure>
           <figure class="gallery-card">
-            <img src="img/colgantes.png" alt="Colección de colgantes de criaturas de EzquiZo" loading="lazy">
+            <button class="gallery-image-button" type="button" aria-label="Ver imagen completa: Colgantes"><img src="img/colgantes.png" alt="Colección de colgantes de criaturas de EzquiZo" loading="lazy"></button>
             <figcaption><strong>Colgantes</strong>Revela las láminas del bestiario y consigue sus trofeos.</figcaption>
           </figure>
         </div>
       </div>
     </section>
+
+    <dialog class="image-viewer" aria-label="Imagen ampliada">
+      <button class="image-viewer-close" type="button" aria-label="Cerrar imagen ampliada">×</button>
+      <img class="image-viewer-image" alt="">
+      <p class="image-viewer-caption"></p>
+    </dialog>
 
     <section class="section" id="mitologia">
       <div class="wrap bestiary-layout">
@@ -773,5 +853,26 @@
       <p><a href="#inicio">EzquiZo</a> · Demo disponible para Windows</p>
     </div>
   </footer>
+  <script>
+    const imageViewer = document.querySelector(".image-viewer");
+    const imageViewerImage = imageViewer.querySelector(".image-viewer-image");
+    const imageViewerCaption = imageViewer.querySelector(".image-viewer-caption");
+
+    document.querySelectorAll(".gallery-image-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        const image = button.querySelector("img");
+        const title = button.closest(".gallery-card").querySelector("figcaption strong").textContent;
+        imageViewerImage.src = image.src;
+        imageViewerImage.alt = image.alt;
+        imageViewerCaption.textContent = title;
+        imageViewer.showModal();
+      });
+    });
+
+    imageViewer.querySelector(".image-viewer-close").addEventListener("click", () => imageViewer.close());
+    imageViewer.addEventListener("click", (event) => {
+      if (event.target === imageViewer) imageViewer.close();
+    });
+  </script>
 </body>
 </html>
