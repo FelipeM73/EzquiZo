@@ -666,6 +666,63 @@
       .image-viewer { padding: 48px 12px 14px; }
       .image-viewer img { max-height: 78vh; }
     }
+      .updates {
+      background: #141110;
+      border-block: 1px solid var(--line);
+    }
+
+    .update-list { display: grid; gap: 16px; }
+
+    .update-card {
+      padding: clamp(24px, 4vw, 36px);
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .update-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .update-header h3 {
+      margin: 0;
+      font-size: clamp(1.35rem, 3vw, 1.8rem);
+      letter-spacing: -.03em;
+    }
+
+    .update-badge {
+      padding: 5px 10px;
+      border: 1px solid rgba(212, 174, 117, .4);
+      color: var(--gold);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .update-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .update-group h4 {
+      margin: 0 0 10px;
+      color: var(--red-bright);
+      font-size: .92rem;
+    }
+
+    .update-group ul { margin: 0; padding-left: 20px; color: var(--muted); }
+    .update-group li + li { margin-top: 9px; }
+
+    @media (max-width: 760px) {
+      .nav-links { width: 100%; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: .64rem; }
+      .update-header { align-items: flex-start; flex-direction: column; gap: 8px; }
+      .update-grid { grid-template-columns: 1fr; gap: 20px; }
+    }
   </style>
 </head>
 <body>
@@ -682,6 +739,7 @@
         <a href="#juego">El juego</a>
         <a href="#combate">Experiencia</a>
         <a href="#galeria">Imágenes</a>
+        <a href="#actualizaciones">Parches</a>
         <a href="#mitologia">Mitología</a>
         <a class="nav-contact" href="#contacto">Contacto ↗</a>
       </nav>
@@ -804,6 +862,83 @@
       <img class="image-viewer-image" alt="">
       <p class="image-viewer-caption"></p>
     </dialog>
+
+    <section class="section updates" id="actualizaciones">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">Bitácora de desarrollo</span>
+          <h2>Actualizaciones y parches.</h2>
+          <p>Un registro de las mejoras, cambios y avances de EzquiZo.</p>
+        </div>
+        <div class="update-list">
+          <article class="update-card">
+            <header class="update-header">
+              <h3>EzquiZo 0.1.3</h3>
+              <span class="update-badge">Multijugador en pruebas</span>
+            </header>
+            <div class="update-grid">
+              <div class="update-group">
+                <h4>Estabilidad</h4>
+                <ul>
+                  <li>El modo de un jugador se mantiene estable.</li>
+                  <li>Se logró crear una sala multijugador sin errores en la prueba realizada.</li>
+                </ul>
+              </div>
+              <div class="update-group">
+                <h4>En desarrollo</h4>
+                <ul>
+                  <li>Falta comprobar la conexión con otra persona de la organización en el entorno de Unreal Developer.</li>
+                  <li>El modo multijugador continúa en pruebas.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="update-card">
+            <header class="update-header">
+              <h3>EzquiZo 0.1.2</h3>
+              <span class="update-badge">Primeras pruebas multijugador</span>
+            </header>
+            <div class="update-group">
+              <h4>Multijugador</h4>
+              <ul>
+                <li>Se implementaron las primeras bases del modo multijugador, con una experiencia similar al modo de un jugador.</li>
+                <li>Se preparó para partidas de hasta cuatro personas, con acceso mediante código y contraseña a través de Epic.</li>
+                <li>El modo multijugador no incluye pausa.</li>
+                <li>Los errores de los primeros intentos se abordaron en la versión 0.1.3.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="update-card">
+            <header class="update-header">
+              <h3>EzquiZo 0.1.1</h3>
+              <span class="update-badge">HUD, animaciones y enemigos</span>
+            </header>
+            <div class="update-grid">
+              <div class="update-group">
+                <h4>Interfaz (HUD) y animaciones</h4>
+                <ul>
+                  <li><strong>Vida:</strong> Se movió a la esquina inferior izquierda e incorpora una animación al recibir daño; los números fluctúan rápidamente durante un segundo.</li>
+                  <li><strong>Cordura:</strong> Se implementó una lógica de cordura funcional y consistente.</li>
+                  <li><strong>Dinero / Peso:</strong> Se reubicó el indicador y ahora muestra la moneda giratoria chilena.</li>
+                  <li><strong>Eliminaciones:</strong> Ahora se representan con un ícono acompañado del contador animado.</li>
+                  <li><strong>Nivel:</strong> Se reubicó en pantalla y se añadió una animación al subir de nivel.</li>
+                  <li><strong>Limpieza de HUD y menú de stats:</strong> Se retiraron los atributos fijos de la pantalla principal; ahora puedes consultar las estadísticas del personaje y sus mejoras presionando la tecla K.</li>
+                </ul>
+              </div>
+              <div class="update-group">
+                <h4>Enemigos y jefes</h4>
+                <ul>
+                  <li><strong>Nuevo jefe — Witranalwe:</strong> Se añadió un nuevo jefe inspirado en la mitología y cultura mapuche.</li>
+                  <li><strong>Escalado en oleadas:</strong> Al derrotar a un jefe, aparecerán en las oleadas versiones más equilibradas según la oleada en la que apareció originalmente.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
     <section class="section" id="mitologia">
       <div class="wrap bestiary-layout">
