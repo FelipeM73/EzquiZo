@@ -46,7 +46,7 @@ Recorre el **Lago Rojo** con un revólver, una escopeta, una carabina, una Gatli
 | Interactuar (encender fogatas, recoger) | E |
 | Elegir mejora · cambiar opciones · descartar | 1/2/3 · R · Shift + 1/2/3 |
 | Pausa | Esc o P |
-
+| Stats | K |
 ![Armas con colgante](img/armas.png)
 
 ---
