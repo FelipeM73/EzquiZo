@@ -354,7 +354,23 @@
       background: var(--panel);
     }
 
-    .gallery-card img {
+    .gallery-image-button {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      background: transparent;
+      cursor: zoom-in;
+    }
+
+    .gallery-image-button:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: -3px;
+    }
+
+    .gallery-image-button img {
       display: block;
       width: 100%;
       aspect-ratio: 4 / 3;
@@ -362,7 +378,51 @@
       transition: transform .35s ease;
     }
 
-    .gallery-card:hover img { transform: scale(1.035); }
+    .gallery-image-button:hover img,
+    .gallery-image-button:focus-visible img { transform: scale(1.035); }
+
+    .image-viewer {
+      width: min(96vw, 1280px);
+      max-width: min(96vw, 1280px);
+      max-height: 94vh;
+      padding: 48px 20px 20px;
+      border: 1px solid var(--line);
+      background: rgba(16, 14, 13, .98);
+      color: var(--paper);
+    }
+
+    .image-viewer::backdrop { background: rgba(0, 0, 0, .88); }
+
+    .image-viewer img {
+      display: block;
+      max-width: 100%;
+      max-height: 80vh;
+      width: auto;
+      height: auto;
+      margin-inline: auto;
+      object-fit: contain;
+    }
+
+    .image-viewer-close {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border: 1px solid var(--line);
+      background: var(--panel-light);
+      color: var(--paper);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .image-viewer-caption {
+      margin: 12px 48px 0 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
 
     .gallery-card figcaption {
       padding: 14px 16px;
@@ -375,6 +435,137 @@
       margin-bottom: 3px;
       color: var(--paper);
       font-size: .9rem;
+    }
+
+    .updates {
+      background: #141110;
+      border-block: 1px solid var(--line);
+    }
+
+    .update-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .update-card {
+      padding: clamp(24px, 4vw, 36px);
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .update-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .update-header h3 {
+      margin: 0;
+      font-size: clamp(1.35rem, 3vw, 1.8rem);
+      letter-spacing: -.03em;
+    }
+
+    .update-badge {
+      padding: 5px 10px;
+      border: 1px solid rgba(212, 174, 117, .4);
+      color: var(--gold);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .update-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .update-group h4 {
+      margin: 0 0 10px;
+      color: var(--red-bright);
+      font-size: .92rem;
+    }
+
+    .update-group ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    .update-group li + li { margin-top: 9px; }
+
+    .update-video {
+      margin: 24px 0 0;
+    }
+
+    .update-video video {
+      display: block;
+      width: 100%;
+      max-height: min(72vh, 720px);
+      border: 1px solid var(--line);
+      background: #000;
+      object-fit: contain;
+    }
+
+    .update-video figcaption {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .roadmap {
+      background:
+        radial-gradient(ellipse at 85% 0%, rgba(119, 36, 27, .14), transparent 34rem),
+        var(--ink);
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .roadmap-card {
+      padding: 26px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .roadmap-number {
+      color: var(--red-bright);
+      font-size: .7rem;
+      font-weight: 900;
+      letter-spacing: .14em;
+    }
+
+    .roadmap-card h3 {
+      margin: 12px 0 8px;
+      font-size: 1.08rem;
+    }
+
+    .roadmap-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    @media (max-width: 980px) {
+      .roadmap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 760px) {
+      .update-header { align-items: flex-start; flex-direction: column; gap: 8px; }
+      .update-grid { grid-template-columns: 1fr; gap: 20px; }
+      .roadmap-grid { grid-template-columns: 1fr; }
+      .roadmap-card { padding: 22px; }
+    }
+
+    @media (max-width: 760px) {
+      .image-viewer { padding: 48px 12px 14px; }
+      .image-viewer img { max-height: 78vh; }
     }
 
     .bestiary-layout {
@@ -483,7 +674,7 @@
         padding-block: 13px;
       }
 
-      .nav-links { width: 100%; justify-content: space-between; gap: 10px; font-size: .72rem; }
+      .nav-links { width: 100%; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: .64rem; }
 
       .hero { min-height: 650px; align-items: start; }
       .hero-content { padding-top: 72px; }
@@ -507,38 +698,8 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; }
     }
-      .hero {
-      min-height: 0;
-      display: flex;
-      align-items: stretch;
-      flex-direction: column;
-    }
 
-    .hero-art {
-      position: relative;
-      inset: auto;
-      order: -1;
-      display: block;
-      width: 100%;
-      height: min(56.25vw, 760px);
-      min-height: 0;
-      max-height: none;
-      margin: 0;
-      object-fit: cover;
-      object-position: center top;
-      image-rendering: auto;
-      filter: none;
-      opacity: 1;
-    }
-
-    .hero-content { padding-block: 48px 72px; }
-    .hero-note { display: none; }
-
-    @media (max-width: 760px) {
-      .hero-art { height: 56.25vw; }
-      .hero-content { padding-block: 40px 56px; }
-    }
-      .hero {
+    .hero {
       min-height: 650px;
       display: grid;
       align-items: center;
@@ -592,172 +753,6 @@
       .hero-art { object-position: center center; }
       .hero-content { padding-block: 64px 72px; }
     }
-      .gallery-image-button {
-      position: relative;
-      display: block;
-      width: 100%;
-      padding: 0;
-      overflow: hidden;
-      border: 0;
-      background: transparent;
-      cursor: zoom-in;
-    }
-
-    .gallery-image-button:focus-visible {
-      outline: 3px solid var(--gold);
-      outline-offset: -3px;
-    }
-
-    .gallery-image-button img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      transition: transform .35s ease;
-    }
-
-    .gallery-image-button:hover img,
-    .gallery-image-button:focus-visible img { transform: scale(1.035); }
-
-    .image-viewer {
-      width: min(96vw, 1280px);
-      max-width: min(96vw, 1280px);
-      max-height: 94vh;
-      padding: 48px 20px 20px;
-      border: 1px solid var(--line);
-      background: rgba(16, 14, 13, .98);
-      color: var(--paper);
-    }
-
-    .image-viewer::backdrop { background: rgba(0, 0, 0, .88); }
-
-    .image-viewer img {
-      display: block;
-      max-width: 100%;
-      max-height: 80vh;
-      width: auto;
-      height: auto;
-      margin-inline: auto;
-      object-fit: contain;
-    }
-
-    .image-viewer-close {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      display: grid;
-      width: 40px;
-      height: 40px;
-      place-items: center;
-      border: 1px solid var(--line);
-      background: var(--panel-light);
-      color: var(--paper);
-      font-size: 1.5rem;
-      cursor: pointer;
-    }
-
-    .image-viewer-caption {
-      margin: 12px 48px 0 0;
-      color: var(--muted);
-      font-size: .9rem;
-    }
-
-    @media (max-width: 760px) {
-      .image-viewer { padding: 48px 12px 14px; }
-      .image-viewer img { max-height: 78vh; }
-    }
-      .updates {
-      background: #141110;
-      border-block: 1px solid var(--line);
-    }
-
-    .update-list { display: grid; gap: 16px; }
-
-    .update-card {
-      padding: clamp(24px, 4vw, 36px);
-      border: 1px solid var(--line);
-      background: var(--panel);
-    }
-
-    .update-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 22px;
-    }
-
-    .update-header h3 {
-      margin: 0;
-      font-size: clamp(1.35rem, 3vw, 1.8rem);
-      letter-spacing: -.03em;
-    }
-
-    .update-badge {
-      padding: 5px 10px;
-      border: 1px solid rgba(212, 174, 117, .4);
-      color: var(--gold);
-      font-size: .72rem;
-      font-weight: 800;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-
-    .update-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-    }
-
-    .update-group h4 {
-      margin: 0 0 10px;
-      color: var(--red-bright);
-      font-size: .92rem;
-    }
-
-    .update-group ul { margin: 0; padding-left: 20px; color: var(--muted); }
-    .update-group li + li { margin-top: 9px; }
-
-    @media (max-width: 760px) {
-      .nav-links { width: 100%; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: .64rem; }
-      .update-header { align-items: flex-start; flex-direction: column; gap: 8px; }
-      .update-grid { grid-template-columns: 1fr; gap: 20px; }
-    }
-      .roadmap {
-      background: radial-gradient(ellipse at 85% 0%, rgba(119, 36, 27, .14), transparent 34rem), var(--ink);
-    }
-
-    .roadmap-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .roadmap-card {
-      padding: 26px;
-      border: 1px solid var(--line);
-      background: var(--panel);
-    }
-
-    .roadmap-number {
-      color: var(--red-bright);
-      font-size: .7rem;
-      font-weight: 900;
-      letter-spacing: .14em;
-    }
-
-    .roadmap-card h3 { margin: 12px 0 8px; font-size: 1.08rem; }
-    .roadmap-card p { margin: 0; color: var(--muted); font-size: .9rem; }
-
-    @media (max-width: 980px) {
-      .roadmap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    @media (max-width: 760px) {
-      .nav-links { width: 100%; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: .64rem; }
-      .roadmap-grid { grid-template-columns: 1fr; }
-      .roadmap-card { padding: 22px; }
-    }
   </style>
 </head>
 <body>
@@ -799,7 +794,7 @@
           </div>
         </div>
       </div>
-      <img class="hero-art" src="img/ezquizo-key-art.jpg" alt="Cráneo alado sobre un altar en una cripta pixel art de EzquiZo">
+      <img class="hero-art" src="img/ezquizo-key-art.jpg" alt="Ilustración de EzquiZo con su logotipo y una escena de horror folclórico">
       <span class="hero-note" aria-hidden="true">No mires hacia el lago</span>
     </section>
 
@@ -878,15 +873,21 @@
         </div>
         <div class="gallery-grid">
           <figure class="gallery-card">
-            <button class="gallery-image-button" type="button" aria-label="Ver imagen completa: El bestiario"><img src="img/bestiario.png" alt="Bestiario ilustrado con criaturas de la mitología chilena" loading="lazy"></button>
+            <button class="gallery-image-button" type="button" aria-label="Ver imagen completa: El bestiario">
+              <img src="img/bestiario.png" alt="Bestiario ilustrado con criaturas de la mitología chilena" loading="lazy">
+            </button>
             <figcaption><strong>El bestiario</strong>Conoce a las criaturas que acechan en la oscuridad.</figcaption>
           </figure>
           <figure class="gallery-card">
-            <button class="gallery-image-button" type="button" aria-label="Ver imagen completa: Arsenal"><img src="img/armas.png" alt="Armas de EzquiZo con sus colgantes desbloqueables" loading="lazy"></button>
+            <button class="gallery-image-button" type="button" aria-label="Ver imagen completa: Arsenal">
+              <img src="img/armas.png" alt="Armas de EzquiZo con sus colgantes desbloqueables" loading="lazy">
+            </button>
             <figcaption><strong>Arsenal</strong>Armas y colgantes que puedes llevar a la batalla.</figcaption>
           </figure>
           <figure class="gallery-card">
-            <button class="gallery-image-button" type="button" aria-label="Ver imagen completa: Colgantes"><img src="img/colgantes.png" alt="Colección de colgantes de criaturas de EzquiZo" loading="lazy"></button>
+            <button class="gallery-image-button" type="button" aria-label="Ver imagen completa: Colgantes">
+              <img src="img/colgantes.png" alt="Colección de colgantes de criaturas de EzquiZo" loading="lazy">
+            </button>
             <figcaption><strong>Colgantes</strong>Revela las láminas del bestiario y consigue sus trofeos.</figcaption>
           </figure>
         </div>
@@ -907,6 +908,37 @@
           <p>Un registro de las mejoras, cambios y avances de EzquiZo.</p>
         </div>
         <div class="update-list">
+          <article class="update-card">
+            <header class="update-header">
+              <h3>EzquiZo 0.1.4</h3>
+              <span class="update-badge">Adelanto de desarrollo</span>
+            </header>
+            <div class="update-grid">
+              <div class="update-group">
+                <h4>Multijugador</h4>
+                <ul>
+                  <li>Corregí errores de conexión que encontré en la versión 0.1.3. En mis pruebas, Unreal actúa como servidor y me permite jugar.</li>
+                  <li>Sigo buscando a alguien que quiera probar el multijugador a través del portal de Unreal Developer.</li>
+                  <li>Cuando la mayoría ya haya elegido, quien aún no lo haya hecho tendrá cinco segundos para escoger; si no, se elegirá automáticamente.</li>
+                </ul>
+              </div>
+              <div class="update-group">
+                <h4>Movimiento</h4>
+                <ul>
+                  <li>El jugador ya puede agacharse y deslizarse. Falta crear las animaciones; la lógica base está lista para trabajar después en la presentación visual.</li>
+                </ul>
+              </div>
+            </div>
+            <figure class="update-video">
+              <video controls preload="metadata" playsinline aria-label="Video de adelanto de EzquiZo 0.1.4">
+                <source src="build-0.1.4.mp4" type="video/mp4">
+                Tu navegador no puede reproducir este video.
+                <a href="build-0.1.4.mp4">Descargar el video del adelanto 0.1.4</a>.
+              </video>
+              <figcaption>Adelanto de los avances de desarrollo de la versión 0.1.4.</figcaption>
+            </figure>
+          </article>
+
           <article class="update-card">
             <header class="update-header">
               <h3>EzquiZo 0.1.3</h3>
