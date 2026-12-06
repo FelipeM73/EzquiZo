@@ -918,12 +918,23 @@
                 <h4>Audio</h4>
                 <ul>
                   <li>Se reemplazaron las canciones anteriores por tres temas nuevos: uno para el lobby y dos para el estado de pánico.</li>
+                  <li>Se corrigió un error que reiniciaba la música cuando los enemigos golpeaban al jugador.</li>
                 </ul>
                 <h4>Multijugador</h4>
                 <ul>
-                  <li>Corregí errores de conexión que encontré en la versión 0.1.3. En mis pruebas, Unreal actúa como servidor y me permite jugar.</li>
-                  <li>Sigo buscando a alguien que quiera probar el multijugador a través del portal de Unreal Developer.</li>
+                  <li>Se probó el multijugador por invitación con otra persona y ya está operativo para jugar en cooperativo. Si quieres probarlo, mándame un mensaje.</li>
+                  <li>Las bajas ahora se cuentan por jugador y cada persona puede ver sus propias bajas. En futuras versiones se mejorará el resumen del final de la partida.</li>
                   <li>Cuando la mayoría ya haya elegido, quien aún no lo haya hecho tendrá cinco segundos para escoger; si no, se elegirá automáticamente.</li>
+                </ul>
+                <h4>Interfaz y opciones</h4>
+                <ul>
+                  <li>Se mejoró la interfaz de las pestañas Opciones, Logros y Armería.</li>
+                  <li>En Opciones se organizaron los ajustes generales, gráficos, sonido, teclado y mando.</li>
+                </ul>
+                <h4>Armería</h4>
+                <ul>
+                  <li>Ahora puedes elegir el colgante para cada arma y consultar las mejoras que tienen sinergia.</li>
+                  <li>Se actualizó la descripción de la mejora especial para indicar que corresponde a la katana; también se muestra así en Arsenal.</li>
                 </ul>
               </div>
               <div class="update-group">
@@ -935,14 +946,29 @@
                 <ul>
                   <li>Se agregó un sistema de curación con la tecla H: restaura 30 puntos de vida y toda la cordura. El jugador recibe una carga al comenzar y otra cada vez que elimina a un jefe.</li>
                 </ul>
-                <h4>Espectador</h4>
-                <ul>
-                  <li>El modo espectador ahora permite ver todo lo que hace el jugador observado.</li>
-                </ul>
                 <h4>Combate y correcciones</h4>
                 <ul>
                   <li>Se ajustó la hitbox de la katana: el alcance pasó de 180 a 330 y el ancho de 30 a 55.</li>
                   <li>Se eliminó el pestañeo.</li>
+                  <li>El Purificador ahora es un arma 3D y cuenta con nuevas animaciones de muerte y una nueva forma de disparar.</li>
+                </ul>
+                <h4>Ejecución con katana</h4>
+                <ul>
+                  <li>Al apuntar a un enemigo aturdido o con poca vida, aparece el aviso rojo <strong>[E] EJECUTAR</strong>. La ejecución ahora se activa únicamente con E; los golpes normales con el bate o la katana ya no la realizan automáticamente.</li>
+                  <li>Al ejecutarla, la cámara apunta a la cabeza, el personaje se detiene, saca la katana y da un tajo horizontal que decapita al enemigo. Se añadieron un corte visible, un destello, sangre y un nuevo sonido de tajo con golpe seco. En un jugador hay medio segundo de cámara lenta; no se usa en multijugador porque el tiempo afecta a todos. Al terminar, se vuelve al arma equipada.</li>
+                  <li>Durante la ejecución y un instante después, el jugador no recibe daño. No se puede ejecutar a jefes ni alucinaciones.</li>
+                  <li>La mejora especial tiene tres niveles: nivel 1, ejecución con hasta 10 % de vida, 2 barras de blindaje y 1 recarga por ejecución; nivel 2, hasta 20 %, 4 barras y 1 recarga; nivel 3, hasta 30 %, 6 barras y 2 recargas. Al subir de nivel, se reciben llenas las 2 barras nuevas.</li>
+                </ul>
+                <h4>Blindaje</h4>
+                <ul>
+                  <li>Cada barra absorbe un golpe completo, sin importar su daño, y ofrece un breve instante de protección para evitar que un mismo ataque consuma varias barras.</li>
+                  <li>El HUD muestra barras azules pulsantes debajo de la vida, sin texto. Al romperse una barra, destella en blanco y se apaga; se ajustó la posición de la vida para dejarles espacio.</li>
+                  <li>Al perder una barra aparecen grietas azules en los bordes y suena un chasquido leve. Al perder la última, las grietas cubren la pantalla y suena un fuerte estallido de vidrio. Al recargar blindaje, aparece un brillo azul suave.</li>
+                </ul>
+                <h4>Otros avances</h4>
+                <ul>
+                  <li>El modo espectador ahora permite ver todo lo que hace el jugador observado.</li>
+                  <li>Se empaquetaron todas las texturas del mapa.</li>
                 </ul>
               </div>
             </div>
